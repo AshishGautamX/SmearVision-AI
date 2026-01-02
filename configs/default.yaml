@@ -1,0 +1,53 @@
+# SmearVision AI - Default Configuration
+# =======================================
+# Training configuration for myeloma classification
+
+# Data paths (update these for your environment)
+data:
+  drive_zip_path: "/content/drive/MyDrive/PCMMD_data.zip"
+  extract_path: "/content/PCMMD_raw"
+  organized_path: "/content/PCMMD_myeloma_organized"
+  save_model_path: "/content/drive/MyDrive/MyelomaProject/models/morphology"
+  save_results_path: "/content/drive/MyDrive/MyelomaProject/results/morphology"
+
+# Training parameters
+training:
+  num_classes: 2
+  batch_size: 32
+  epochs: 30
+  base_lr: 0.0001
+  weight_decay: 0.0001
+  img_size: 224
+  random_state: 42
+  use_cuda: true
+
+# Data split ratios
+split:
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+
+# Model configuration
+model:
+  use_stain_norm: true
+  use_hpo: true
+  hpo_trials: 10
+  hpo_epochs: 5
+  hpo_model: "resnet50"
+  
+  # Architectures to train
+  architectures:
+    - "resnet50"
+    - "efficientnet_b2"
+    - "densenet121"
+    - "vit_base"
+
+# Early stopping
+early_stopping:
+  patience: 7
+  save_best_only: true
+
+# Output files
+output:
+  results_filename: "morphology_performance_metrics.csv"
+  confusion_matrix_filename: "morphology_confusion_matrices.png"
